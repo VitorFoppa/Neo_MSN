@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+/* Temas globais */
+@import "./styles/themes/classic.css";
+@import "./styles/themes/cyberpunk.css";
+@import "./styles/themes/modern.css";
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  /* Transição cirúrgica: anima apenas o que importa, evitando engasgos */
+  transition: 
+    background 0.4s ease, 
+    background-color 0.4s ease, 
+    color 0.4s ease, 
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+}
+
+/* Scrollbar customizada e adaptável ao tema */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px; /* Para scroll horizontal, se houver */
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary); /* O trilho muda de cor conforme o tema */
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 999px;
+  transition: background-color 0.2s ease;
+}
+
+/* Efeito sutil de hover na scrollbar */
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15)) var(--accent);
+}
+
+@keyframes nudge {
+
+  0% { transform: translateX(0); }
+
+  10% { transform: translateX(-12px); }
+
+  20% { transform: translateX(12px); }
+
+  30% { transform: translateX(-12px); }
+
+  40% { transform: translateX(12px); }
+
+  50% { transform: translateX(-12px); }
+
+  60% { transform: translateX(12px); }
+
+  70% { transform: translateX(-8px); }
+
+  80% { transform: translateX(8px); }
+
+  90% { transform: translateX(-4px); }
+
+  100% { transform: translateX(0); }
+
+}
+
+.animate-nudge {
+  animation: nudge 0.8s ease;
+}

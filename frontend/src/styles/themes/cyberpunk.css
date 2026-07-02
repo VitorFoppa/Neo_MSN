@@ -1,0 +1,127 @@
+/* frontend/src/styles/themes/cyberpunk.css */
+
+body.cyberpunk {
+  /* --- PALETA HIGH-TECH / LOW-LIFE --- */
+  --bg-primary: #030305;       
+  --bg-secondary: #090a15;     
+  --window-bg: rgba(6, 7, 13, 0.85); 
+  --text-primary: #00f0ff;   
+  --accent: #fcee0a;           
+  --border-color: #ff0055;     
+  --sidebar-bg: rgba(10, 11, 22, 0.9);
+
+  --input-radius: 0px;
+--input-bg: #090a15;
+--input-border: #ff0055;
+--input-text: #00f0ff;
+--btn-send-bg: #fcee0a;
+--btn-send-text: #030305;
+--btn-send-radius: 0px;
+--btn-send-shadow: 0 0 12px rgba(252, 238, 10, 0.4);
+
+/* Ativador do HUD Cyberpunk */
+body.cyberpunk .cyber-hud-line { display: block !important; }
+
+  /* Janelas retas, afiadas e com brilho radioativo */
+  --window-radius: 0px;       
+  --glass-effect: blur(8px);
+  
+  /* Sombra com efeito de feixe de luz neon (Glow) */
+  --window-shadow: 
+    0 0 20px rgba(255, 0, 85, 0.35), 
+    0 0 40px rgba(0, 240, 255, 0.15),
+    inset 0 0 20px rgba(255, 0, 85, 0.1);
+
+  /* --- BALÕES DE MENSAGEM (ESTILO TERMINAL/HUD) --- */
+  --bubble-bg-own: rgba(252, 238, 10, 0.08);
+  --bubble-bg-other: rgba(0, 240, 255, 0.05);
+  --bubble-border-own: #fcee0a;
+  --bubble-border-other: #00f0ff;
+  --bubble-text-own: #ffffff;
+  --bubble-text-other: #ffffff;
+  --bubble-radius: 0px;
+  --bubble-padding: 10px 14px;
+  --bubble-shadow-own: 0 0 8px rgba(252, 238, 10, 0.2);
+  --bubble-shadow-other: 0 0 8px rgba(0, 240, 255, 0.2);
+
+  /* --- BOTÃO CHAMAR ATENÇÃO (OVERLOAD) --- */
+  --btn-nudge-bg: #ff0055;
+  --btn-nudge-border: #fcee0a;
+  --btn-nudge-text: #ffffff;
+  --btn-nudge-radius: 0px;
+  --btn-nudge-shadow: 0 0 15px #ff0055, 0 0 30px rgba(255, 0, 85, 0.5);
+
+  /* EFEITO RETRO-CYBER: Grade Digital + Linhas de TV Antiga (Scanlines) */
+  background: 
+    linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.3) 50%), 
+    linear-gradient(90deg, rgba(255, 0, 0, 0.05), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.05)),
+    linear-gradient(90deg, #0d0e1a 1px, transparent 1px),
+    linear-gradient(#0d0e1a 1px, transparent 1px),
+    #030305;
+  background-size: 100% 4px, 6px 100%, 30px 30px, 30px 30px;
+}
+
+/* ==========================================================================
+   ⚡ MODIFICAÇÕES DE HUD INTERNO (EXCLUSIVE CYBERPUNK)
+   ========================================================================== */
+
+/* Transforma todas as fontes em estilo código/terminal de hacker */
+body.cyberpunk,
+body.cyberpunk input,
+body.cyberpunk select,
+body.cyberpunk button {
+  font-family: 'Consolas', 'Courier New', monospace !important;
+  letter-spacing: 0.05em;
+}
+
+/* Títulos brilhando em Neon */
+body.cyberpunk h1, 
+body.cyberpunk h2,
+body.cyberpunk .msn-msg-header {
+  text-shadow: 0 0 8px var(--text-primary), 0 0 20px rgba(0, 240, 255, 0.5);
+  color: #00f0ff !important;
+  text-transform: uppercase;
+}
+
+/* Inputs de texto estilo Linha de Comando */
+body.cyberpunk input {
+  border-radius: 0px !important;
+  border: 1px solid #ff0055 !important;
+  background-color: #0a0a15 !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 0 8px rgba(255, 0, 85, 0.2);
+}
+body.cyberpunk input:focus {
+  border-color: #fcee0a !important;
+  box-shadow: 0 0 10px rgba(252, 238, 10, 0.5) !important;
+}
+
+/* Faixa de aviso industrial (Preto e Amarelo) no topo do Header do chat */
+body.cyberpunk header {
+  position: relative;
+  background: #06070d;
+}
+body.cyberpunk header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #fcee0a,
+    #fcee0a 10px,
+    #000000 10px,
+    #000000 20px
+  );
+}
+
+/* Customização dos Avatares para parecerem glitches digitais */
+body.cyberpunk .rounded-full,
+body.cyberpunk .msn-avatar-rect {
+  border-radius: 0px !important;
+  border: 2px solid #00f0ff !important;
+  box-shadow: 0 0 8px #00f0ff;
+  clip-path: polygon(0 0, 100% 0, 100% 85%, 85% 100%, 0 100%); /* Canto cortado high-tech */
+}

@@ -1,0 +1,111 @@
+/* frontend/src/styles/themes/modern.css */
+body.modern {
+  --bg-primary: #1e1f22;
+  --bg-secondary: #2b2d31;
+  --window-bg: #313338;
+  --text-primary: #f2f3f5;
+  --accent: #5865f2;
+  --border-color: #404249;
+  --sidebar-bg: #2b2d31;
+
+  --input-radius: 8px;
+--input-bg: #383a40;
+--input-border: transparent;
+--input-text: #dbdee1;
+--btn-send-bg: #5865f2;
+--btn-send-text: #ffffff;
+--btn-send-radius: 8px;
+--btn-send-shadow: none;
+  
+  /* Controles específicos da Janela Discord */
+  --window-radius: 24px; 
+  --window-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  --glass-effect: none;
+
+  background: var(--bg-primary);
+}
+
+body.modern .msn-profile-header {
+
+  background: #313338;
+
+  border-bottom:
+    1px solid #404249;
+
+  padding: 16px;
+}
+
+body.modern .msn-profile-header span {
+  color: #f2f3f5;
+}
+
+body.modern .msn-profile-header select {
+
+  background: #1e1f22;
+
+  color: #f2f3f5;
+
+  border:
+    1px solid #404249;
+
+  border-radius: 8px;
+
+  padding: 8px;
+}
+
+body.modern .msn-profile-header select:focus {
+
+  outline: none;
+
+  border-color: #5865f2;
+}
+
+body.cyberpunk .msn-profile-header {
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(255,0,85,.15),
+      rgba(0,240,255,.08)
+    );
+
+  border-bottom:
+    1px solid #ff0055;
+
+  padding: 16px;
+}
+
+body.cyberpunk .msn-profile-header span {
+
+  color:
+    #00f0ff !important;
+
+  text-shadow:
+    0 0 8px #00f0ff;
+}
+
+body.cyberpunk .msn-profile-header select {
+
+  background: #090a15;
+
+  color: #00f0ff;
+
+  border:
+    1px solid #ff0055;
+
+  border-radius: 0;
+
+  padding: 8px;
+}
+
+body.cyberpunk .msn-profile-header select:focus {
+
+  outline: none;
+
+  border-color:
+    #fcee0a;
+
+  box-shadow:
+    0 0 10px
+    rgba(252,238,10,.5);
+}

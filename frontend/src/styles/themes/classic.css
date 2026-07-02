@@ -1,0 +1,188 @@
+/* frontend/src/styles/themes/classic.css */
+
+body.classic {
+  /* --- PALETA RETRÔ: MSN MESSENGER / WINDOWS XP --- */
+  --bg-primary: #acd9f9;          /* O clássico azul-celeste de fundo */
+  --bg-secondary: #ffffff;        /* Janela interna branca */
+  --window-bg: #e1f0fb;           /* Fundo da estrutura suave do MSN */
+  --sidebar-bg: #f4fbff;          /* Lista de contatos levemente azulada */
+  --text-primary: #002e7a;        /* Azul escuro comercial clássico do MSN */
+  --accent: #2167d3;              /* Azul vibrante para links e remetentes */
+  --border-color: #7ca7e8;        /* Bordas finas azul-passivas */
+
+  /* --- ESTRUTURA E BOTÕES --- */
+  --window-radius: 4px;          
+  --window-shadow: 0 8px 24px rgba(0, 46, 122, 0.15);
+  --glass-effect: none;          
+
+  --input-radius: 2px;
+  --input-bg: #ffffff;
+  --input-border: #7c9cbc;
+  --input-text: #000000;
+
+  /* Botão de Enviar em Degradê Cinza/Branco (Padrão Win32/XP) */
+  --btn-send-bg: linear-gradient(to bottom, #ffffff 0%, #f0f0f0 70%, #e1e1e1 100%);
+  --btn-send-text: #002e7a;
+  --btn-send-radius: 3px;
+  --btn-send-shadow: inset 0 1px 0 #fff, 0 1px 1px rgba(0,0,0,0.1);
+
+  /* Botão Chamar Atenção */
+  --btn-nudge-bg: linear-gradient(to bottom, #ffffff 0%, #f4f4f4 70%, #e1e1e1 100%);
+  --btn-nudge-border: #9chcbc;
+  --btn-nudge-text: #002e7a;
+  --btn-nudge-radius: 3px;
+  --btn-nudge-shadow: inset 0 1px 0 #fff;
+
+  /* Ativador de recursos clássicos */
+  body.classic .msn-toolbar { display: flex !important; }
+
+  /* Estilo de Mensagens Originais do MSN (Sem balões, apenas texto puro) */
+  --bubble-bg-own: transparent;
+  --bubble-bg-other: transparent;
+  --bubble-border-own: transparent;
+  --bubble-border-other: transparent;
+  --bubble-text-own: #000000;
+  --bubble-text-other: #000000;
+  --bubble-radius: 0px;
+  --bubble-padding: 2px 0px;
+  --bubble-shadow-own: none;
+  --bubble-shadow-other: none;
+
+  background: radial-gradient(circle at 20% 20%, #dff1ff 0%, #acd9f9 100%);
+}
+
+/* ==========================================================================
+   ⚡ ESTILIZAÇÃO DE COMPONENTES INTERNOS CORRIGIDA
+   ========================================================================== */
+
+/* 1. Transforma APENAS o Header Principal na Barra de Título do Windows XP */
+/* Usamos o seletor direto '>' para pegar apenas o header da carcaça do app, ignorando o do chat */
+body.classic > div > header,
+body.classic > header {
+  background: linear-gradient(to bottom, #7ca7e8 0%, #4b89dc 100%) !important;
+  color: #ffffff !important;
+  border-bottom: 1px solid #2a5db0 !important;
+  height: 38px !important; 
+}
+
+body.classic header h1 {
+  color: #ffffff !important;
+  font-size: 14px !important;
+  font-weight: bold !important;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.4);
+}
+
+/* 2. O Cabeçalho do Chat (Corrigindo o estouro do segundo <header>) */
+/* Aqui limpamos a altura forçada e adicionamos o degradê clássico de conversa do MSN */
+body.classic .flex-1.flex-col header {
+  background: linear-gradient(to bottom, #eef7ff 0%, #dcefff 100%) !important;
+  border-bottom: 1px solid #a3c4f7 !important;
+  height: auto !important; /* Reseta os 38px que quebravam o layout */
+  padding: 10px 14px !important; /* Ajusta o padding para o estilo clássico */
+}
+
+/* Ajusta as cores dos textos de dentro do cabeçalho do chat */
+body.classic .flex-1.flex-col header h2 {
+  color: #002e7a !important;
+  font-size: 16px !important;
+}
+
+body.classic .flex-1.flex-col header span {
+  color: #557fa9 !important;
+  opacity: 1 !important; /* Tira o opacity do Tailwind para dar mais contraste */
+}
+
+/* 3. Inputs e Controles Gerais (Bordas clássicas do Windows XP) */
+body.classic select,
+body.classic input {
+  border: 1px solid #7c9cbc !important;
+  border-radius: 2px !important;
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+body.classic button {
+  font-size: 12px;
+}
+
+/* 4. Comportamento Histórico de Mensagens */
+body.classic .msn-hide { 
+  display: none !important; 
+}
+
+body.classic .msn-msg-header { 
+  display: block !important; 
+  color: #2167d3 !important; 
+  font-size: 12px !important;
+  margin-top: 6px !important;
+}
+
+/* Avatares redondos do Tailwind viram quadrados no estilo MSN */
+body.classic .flex-1.flex-col header .rounded-full {
+  border-radius: 4px !important;
+  border: 1px solid #a3c4f7 !important;
+}
+
+/* 2. O Cabeçalho do Chat (.msn-profile-header) de Parede a Parede */
+body.classic .msn-profile-header {
+  /* Degradê suave azul/branco clássico do topo da janela de conversa do MSN */
+  background: linear-gradient(to bottom, #eef7ff 0%, #dcefff 100%) !important;
+  border-bottom: 1px solid #a3c4f7 !important;
+  padding: 10px 14px !important;
+}
+
+/* Nome do contato destacado em azul forte */
+body.classic .msn-profile-header span:first-of-type {
+  color: #002e7a !important;
+  font-weight: bold !important;
+  font-size: 14px !important;
+}
+
+/* Subtextos e status (ex: "Offline", "Disponível") */
+body.classic .msn-profile-header span,
+body.classic .msn-profile-header div {
+  color: #557fa9 !important;
+  font-size: 12px;
+}
+
+/* Seletor de status interno */
+body.classic .msn-profile-header select {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid #7c9cbc !important;
+  border-radius: 2px !important;
+  padding: 1px 4px !important;
+}
+
+/* 3. Inputs e Controles Gerais (Bordas clássicas do Windows XP) */
+body.classic select,
+body.classic input {
+  border: 1px solid #7c9cbc !important;
+  border-radius: 2px !important;
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+body.classic button {
+  font-size: 12px;
+}
+
+/* 4. Comportamento Histórico de Mensagens */
+body.classic .msn-hide { 
+  display: none !important; 
+}
+
+/* Exibe o famoso "Irineu diz:" em azul ou vermelho antes da mensagem */
+body.classic .msn-msg-header { 
+  display: block !important; 
+  color: #2167d3 !important; 
+  font-size: 12px !important;
+  font-weight: normal !important;
+  margin-top: 6px !important;
+}
+
+/* Avatares perfeitamente quadrados ou com cantos quase retos */
+body.classic .msn-avatar-rect { 
+  border-radius: 3px !important; 
+  border: 1px solid #a3c4f7 !important;
+}

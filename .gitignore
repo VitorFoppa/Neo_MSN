@@ -1,0 +1,72 @@
+# =========================
+# OS / Editor
+# =========================
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+
+# =========================
+# Logs
+# =========================
+*.log
+logs/
+
+# =========================
+# ENV / Secrets
+# =========================
+.env
+.env.*
+!.env.example
+
+# =========================
+# BACKEND (Spring Boot / Maven)
+# =========================
+backend/target/
+backend/uploads/
+backend/*.jar
+backend/*.war
+
+# Maven wrapper 
+backend/.mvn/
+!backend/.mvn/wrapper/maven-wrapper.properties
+!backend/.mvn/wrapper/MavenWrapperDownloader.java
+
+# Spring local configs
+backend/src/main/resources/application-local.properties
+
+# Test reports
+backend/surefire-reports/
+backend/test-output/
+
+# =========================
+# FRONTEND (Vite / React / Node)
+# =========================
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+
+# caches
+frontend/.vite/
+frontend/.cache/
+
+# logs
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+
+# =========================
+# TypeScript
+# =========================
+*.tsbuildinfo
+
+# =========================
+# Coverage / Tests
+# =========================
+coverage/
+
+# =========================
+# Uploads / runtime files 
+# =========================
+uploads/
